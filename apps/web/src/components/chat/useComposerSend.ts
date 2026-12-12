@@ -461,6 +461,8 @@ export function useComposerSend(input: ComposerSendInput) {
     detachedOverride?: {
       readonly prompt: string;
       readonly sendContext: ReturnType<NonNullable<ComposerHandleRef["current"]>["getSendContext"]>;
+      // Mosaic: the text was not typed into this composer, so the draft is neither cleared nor restored.
+      readonly keepDraft?: boolean;
     },
   ) => {
     e?.preventDefault();
@@ -697,7 +699,10 @@ export function useComposerSend(input: ComposerSendInput) {
         setThreadError(activeThread.id, capabilities.fileBlockReason);
         return;
       }
-      const sendsDraft = hasSendableContent && !sendCtx.answeringPendingUserInput;
+      const sendsDraft =
+        hasSendableContent &&
+        !sendCtx.answeringPendingUserInput &&
+        detachedOverride?.keepDraft !== true;
       sendInFlightRef.current = true;
       if (capabilities.supportsAttachmentUploads) startDraftAttachmentUploads(snapshot.attachments);
       // Cleared at send, like a regular message, so nothing in it can change or vanish mid-start.
@@ -1537,11 +1542,13 @@ export function useComposerSend(input: ComposerSendInput) {
       : null;
     // Keep new-thread flows from reusing this draft while attachments and worktree setup settle.
     if (sentDraftThreadRef) markPromotedDraftThreadByRef(sentDraftThreadRef);
-    clearComposerDraftContent(composerDraftTarget);
-    // The prompt ref and cursor belong to the thread on screen, which may no longer be this one.
-    if (currentRouteThreadKeyRef.current === routeThreadKey) {
-      promptRef.current = "";
-      composerRef.current?.resetCursorState();
+    if (detachedOverride?.keepDraft !== true) {
+      clearComposerDraftContent(composerDraftTarget);
+      // The prompt ref and cursor belong to the thread on screen, which may no longer be this one.
+      if (currentRouteThreadKeyRef.current === routeThreadKey) {
+        promptRef.current = "";
+        composerRef.current?.resetCursorState();
+      }
     }
 
     const title = deriveComposerSendTitle(sendSnapshot);
@@ -1903,7 +1910,7 @@ export function useComposerSend(input: ComposerSendInput) {
               : {}),
           }),
         );
-      } else {
+      } else if (detachedOverride?.keepDraft !== true) {
         const retryComposerImages = restoreComposerDraft(composerDraftTarget, sendSnapshot);
         if (currentRouteThreadKeyRef.current === routeThreadKey) {
           promptRef.current = sendSnapshot.draftText;

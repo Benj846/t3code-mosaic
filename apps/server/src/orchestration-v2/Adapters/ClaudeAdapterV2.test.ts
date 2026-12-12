@@ -908,6 +908,7 @@ describe("ClaudeAdapterV2 query policy, launch args, MCP config & redaction", ()
     assert.equal(systemPrompt.preset, "claude_code");
     assert.include(systemPrompt.append ?? "", "Use `delegate_task`");
     assert.include(systemPrompt.append ?? "", "call `t3_background_wait`");
+    assert.include(systemPrompt.append ?? "", "Output format: T3 Code generative UI");
     assert.notInclude(systemPrompt.append ?? "", "## T3 Code devices");
 
     const logged = ClaudeAdapterV2.loggedClaudeQueryOptions(options);

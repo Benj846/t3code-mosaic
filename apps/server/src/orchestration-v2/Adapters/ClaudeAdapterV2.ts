@@ -283,6 +283,7 @@ import {
   backgroundWorkNotification,
 } from "@t3tools/provider-core/server/notification";
 import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+import { buildGenUIPrompt } from "@t3tools/genui/prompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
@@ -3030,6 +3031,8 @@ export function makeClaudeQueryOptions(input: {
               (deviceInstructions
                 ? `\n${T3_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH}\n`
                 : "")),
+        // Mosaic: replies are rendered as generative UI (see apps/web/src/genui).
+        buildGenUIPrompt("express"),
         ...launchAppendSystemPrompt,
       ].join("\n\n"),
     },
