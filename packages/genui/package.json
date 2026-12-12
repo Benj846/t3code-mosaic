@@ -1,0 +1,19 @@
+{
+  "name": "@t3tools/genui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./catalog": {
+      "types": "./src/catalog.ts",
+      "import": "./src/catalog.ts"
+    },
+    "./express": {
+      "types": "./src/express.ts",
+      "import": "./src/express.ts"
+    },
+    "./prompt": {
+      "types": "./src/prompt.ts",
+      "import": "./src/prompt.ts"
+    }
+  }
+}
