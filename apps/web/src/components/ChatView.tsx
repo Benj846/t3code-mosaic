@@ -3599,7 +3599,13 @@ export default function ChatView(props: ChatViewProps) {
   };
   const onWorktreeSetupWorkLocallyStable = useStableCallback(onWorktreeSetupWorkLocally);
   const onComposerSendStable = useStableCallback(onSend);
-  useGenUISendBridge({ routeThreadKey, isWorking, onSend, composerRef });
+  useGenUISendBridge({
+    routeThreadKey,
+    isWorking,
+    onSend,
+    composerRef,
+    turnItems: serverVisibleTurnItems,
+  });
   const sendPreviewAnnotation = (
     annotation: PreviewAnnotationPayload,
     image: ComposerImageAttachment | null,

@@ -10,6 +10,7 @@ import type { ElementNode } from "./parser.ts";
 import { useGenUI } from "./context.tsx";
 import { compile, type Vars } from "./formula.ts";
 import { Inline } from "./prose.tsx";
+import { asRecord, idOf, usePersisted } from "./persist.ts";
 import { flag, list, num, opt, quantity, records, str } from "./util.ts";
 
 // ── Calculator ──────────────────────────────────────────────────────────────
@@ -18,18 +19,27 @@ export function Calculator({ node }: { node: ElementNode }) {
   const { send, disabled } = useGenUI();
   const inputs = records(node.props.inputs).filter((f) => opt(f.name));
   const outputs = records(node.props.outputs);
-  const [edited, setEdited] = useState<Vars>({});
+  const [edited, setEdited] = usePersisted<Vars>(
+    idOf(node.props),
+    "Calculator",
+    {},
+    (raw) => asRecord(raw) as Vars | undefined,
+    (v) =>
+      // oxlint-disable-next-line react/immutability -- forward reference inside a function that runs after render
+      `${str(node.props.title) || "calculator"}: ${inputs.map((f) => `${str(f.label, str(f.name))}=${quantity(v[str(f.name)] ?? defaultOf(f), opt(f.unit))}`).join(", ")}`,
+  );
   const [sent, setSent] = useState(false);
 
   const defaultOf = (f: Record<string, unknown>) =>
     num(f.value) ?? num(f.default) ?? num(list(f.options)[0]) ?? num(f.min) ?? 0;
   const valueOf = (f: Record<string, unknown>) => edited[str(f.name)] ?? defaultOf(f);
-  const set = (name: string, v: number) => setEdited((prev) => ({ ...prev, [name]: v }));
+  const set = (name: string, v: number) => setEdited({ ...edited, [name]: v });
 
   // Formulas are compiled once per distinct text, not on every slider move.
   const formulas = outputs.map((o) => str(o.formula));
   const key = formulas.join("\n");
-  const compiled = useMemo(() => formulas.map((f) => compile(f)), [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/memo-dependencies, t3code/no-manual-memo -- kept as written: it runs per streamed token and was checked in the app; the key stands for the list it is built from; the theme comes from the document
+  const compiled = useMemo(() => formulas.map((f) => compile(f)), [key]);
 
   const vars: Vars = {};
   for (const f of inputs) vars[str(f.name)] = valueOf(f);
@@ -120,6 +130,7 @@ export function Calculator({ node }: { node: ElementNode }) {
         <div className="g-calc-outputs" aria-live="polite">
           {outputs.map((o, i) => (
             <div
+              // oxlint-disable-next-line react/no-array-index-key -- rows of a reply have no id and keep their order
               key={i}
               className={`g-calc-output${flag(o.primary) || (i === 0 && !outputs.some((x) => flag(x.primary))) ? " is-primary" : ""}`}
             >
@@ -236,6 +247,7 @@ export function Quiz({ node }: { node: ElementNode }) {
         {missed.length > 0 && (
           <ul className="g-quiz-missed">
             {missed.map((m, i) => (
+              // oxlint-disable-next-line react/no-array-index-key -- rows of a reply have no id and keep their order
               <li key={i}>
                 <div>
                   <Inline text={m.q.text} />
@@ -292,6 +304,7 @@ export function Quiz({ node }: { node: ElementNode }) {
       <div className="g-quiz-track" aria-hidden>
         {questions.map((x, k) => (
           <i
+            // oxlint-disable-next-line react/no-array-index-key -- rows of a reply have no id and keep their order
             key={k}
             className={
               picks[k] == null
@@ -319,6 +332,7 @@ export function Quiz({ node }: { node: ElementNode }) {
                 : " is-dim";
           return (
             <button
+              // oxlint-disable-next-line react/no-array-index-key -- rows of a reply have no id and keep their order
               key={k}
               type="button"
               className={`g-choice${state}`}
@@ -514,6 +528,7 @@ export function useCountdown(total: number) {
   const [left, setLeft] = useState<number | null>(null);
   const [endsAt, setEndsAt] = useState<number | null>(null);
 
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pairs with something outside React: a listener, a timer or the start of a turn
   useEffect(() => {
     if (endsAt == null) return;
     // Counted from the clock, so a throttled background tab does not run slow.

@@ -1,21 +1,8 @@
 // @ts-nocheck -- ported from Mosaic, which is not built with noUncheckedIndexedAccess; strict typing is a follow-up.
 /**
- * Streaming parser for GenUI source: prose mixed with JSX-like component tags.
- *
- *   The build is 18% smaller.
- *   <Grid cols={2}><Stat label="Before" value="412 kB" /><Stat label="After" value="338 kB" /></Grid>
- *
- * Design constraints, all driven by the fact that this runs on every streamed
- * token of a model's reply:
- *
- *  - It never throws. Anything it does not understand is prose.
- *  - It is prefix-stable: parsing `src.slice(0, k)` yields a tree whose shape is
- *    a prefix of the final tree, so React keeps component state while content
- *    streams in (open tags are auto-closed and flagged `streaming`).
- *  - A half-arrived tag (`<Car`, `</Ste`) is held back instead of flashing as
- *    literal text.
- *  - Only names in the catalog are tags. `<T>` or `<div>` in prose stays prose,
- *    and nothing inside `inline code` or ``` fences is interpreted.
+ * Streaming parser for GenUI source (prose mixed with JSX-like component tags). It runs on every
+ * streamed token, so it never throws, is prefix-stable (parsing a prefix gives a prefix of the final
+ * tree, keeping component state), holds back half-arrived tags, and only treats catalog names as tags.
  */
 
 import { CATALOG_NAMES, RAW_TAGS } from "@t3tools/genui/catalog";
@@ -154,8 +141,10 @@ function parseAttrs(
 /**
  * @param final  false while the text is still streaming. Controls whether a
  *               dangling tag fragment is held back (streaming) or shown (final).
+ * @param custom Names of the project's own components, which are tags too.
  */
-export function parseGenUI(src: string, final = true): UINode[] {
+export function parseGenUI(src: string, final = true, custom?: ReadonlySet<string>): UINode[] {
+  const known = (name: string) => CATALOG_NAMES.has(name) || !!custom?.has(name);
   const root: UINode[] = [];
   const stack: ElementNode[] = [];
   const n = src.length;
@@ -226,7 +215,7 @@ export function parseGenUI(src: string, final = true): UINode[] {
       const head = src.slice(i, i + 48);
 
       const open = OPEN_TAG.exec(head);
-      if (open && CATALOG_NAMES.has(open[1])) {
+      if (open && known(open[1])) {
         flush();
         const el: ElementNode = {
           type: "element",
@@ -256,7 +245,7 @@ export function parseGenUI(src: string, final = true): UINode[] {
       }
 
       const close = CLOSE_TAG.exec(head);
-      if (close && CATALOG_NAMES.has(close[1])) {
+      if (close && known(close[1])) {
         let depth = -1;
         for (let k = stack.length - 1; k >= 0; k--) {
           if (stack[k].name === close[1]) {

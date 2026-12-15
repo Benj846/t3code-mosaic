@@ -15,6 +15,7 @@ import {
 } from "../../navigationHistory";
 import { hasMcpFailuresAtom } from "../../state/presentation";
 import { primaryServerKeybindingsAtom } from "../../state/server";
+import { useGenUIBoardEntry } from "../../genui/GenUIBoard";
 import { cn } from "../../lib/utils";
 import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
 import { T3Wordmark } from "../T3Wordmark";
@@ -230,6 +231,7 @@ function SidebarUtilityItem({
 const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const navigate = useNavigate();
   const navigateToMainApp = useNavigateToMainApp();
+  const genUIBoard = useGenUIBoardEntry();
   const gt = useGT();
   const { isMobile, setOpenMobile } = useSidebarMobile();
   const isOnUtilityPage = useLocation({
@@ -320,6 +322,13 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               icon={<ChartNoAxesColumnIcon />}
               label={gt`Usage`}
               onClick={handleUsageClick}
+            />
+          ) : null}
+          {genUIBoard ? (
+            <SidebarUtilityItem
+              icon={genUIBoard.icon}
+              label={genUIBoard.label}
+              onClick={genUIBoard.open}
             />
           ) : null}
         </>

@@ -766,6 +766,8 @@ export default defineConfig({
       },
       {
         files: ["apps/web/src/**"],
+        // Mosaic's widgets are styled by their own sheet (genui.css), not by Tailwind utilities.
+        excludeFiles: ["apps/web/src/genui/**"],
         rules: { "shadcn/no-unknown-classes": "error" },
       },
       {
@@ -855,6 +857,8 @@ export default defineConfig({
           "**/{test-fixtures,*TestFixtures}.ts",
           "apps/mobile/src/features/development/**",
           "packages/client-runtime/src/rpc/**",
+          // Mosaic's widgets are English-only: their labels sit with the component catalog the agent writes.
+          "apps/web/src/genui/**",
         ],
         rules: { "t3code/no-untranslated-copy": "error" },
       },

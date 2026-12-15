@@ -1,13 +1,8 @@
 // @ts-nocheck -- ported from Mosaic, which is not built with noUncheckedIndexedAccess; strict typing is a follow-up.
 /**
- * Canvas: model-written HTML in a locked-down frame.
- *
- * The frame is sandboxed without `allow-same-origin`, so its script runs in an
- * opaque origin with no access to the app, its storage, or the WebSocket. A CSP
- * inside the document blocks all network access, so content can't be loaded or
- * exfiltrated. The only channel out is postMessage, which carries two things:
- * the content height, and `mosaic.send(text)` — and that only fires from a real
- * user gesture, so a canvas cannot talk to the agent on its own.
+ * Canvas: model-written HTML in a sandboxed frame with no network and no access to the app. The only
+ * way out is postMessage; a message from it is held above the frame until a click on Send, which the
+ * untrusted frame cannot make.
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -32,18 +27,21 @@ const THEME_VARS = [
 const FONT_VARS = new Set(["--font", "--mono"]);
 
 function buildDocument(body: string): string {
-  const cs = getComputedStyle(document.documentElement);
   // Colour tokens are light/dark pairs; the frame gets the colour in use now, as
   // a plain value its own scripts can read (for drawing on a <canvas>, say).
-  const probe = document.createElement("i");
-  probe.style.display = "none";
-  document.body.appendChild(probe);
+  // They are defined on .genui, so that is where they have to be read.
+  const host = document.createElement("div");
+  host.className = "genui";
+  host.style.display = "none";
+  const probe = host.appendChild(document.createElement("i"));
+  document.body.appendChild(host);
+  const cs = getComputedStyle(host);
   const vars = THEME_VARS.map((v) => {
     if (FONT_VARS.has(v)) return `${v}:${cs.getPropertyValue(v).trim()};`;
     probe.style.color = `var(${v})`;
     return `${v}:${getComputedStyle(probe).color};`;
   }).join("");
-  probe.remove();
+  host.remove();
   const scheme =
     getComputedStyle(document.body)
       .backgroundColor.match(/\d+/g)
@@ -62,29 +60,36 @@ button:hover{border-color:var(--accent)}
 </style>
 <script>
 window.mosaic={send:function(t){if(navigator.userActivation&&!navigator.userActivation.isActive)return;parent.postMessage({__mosaic:'send',text:String(t)},'*')}};
-addEventListener('load',function(){var post=function(){parent.postMessage({__mosaic:'height',height:document.documentElement.scrollHeight},'*')};new ResizeObserver(post).observe(document.body);post()});
+addEventListener('load',function(){var post=function(){parent.postMessage({__mosaic:'height',height:document.body.offsetHeight},'*')};new ResizeObserver(post).observe(document.body);post()});
 </script></head><body>${body}</body></html>`;
 }
 
+/** @param bare  The template draws its own title, so it is only used to name the frame. */
 export function CanvasView({
   html,
   title,
+  bare,
   height,
   streaming,
 }: {
   html: string;
   title?: string;
+  bare?: boolean;
   height?: number;
   streaming: boolean;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const { send, disabled } = useGenUI();
   const [measured, setMeasured] = useState<number | null>(null);
+  /** What the frame asked to send, held until the reader confirms it. */
+  const [proposed, setProposed] = useState<string | null>(null);
   // Re-rendering a frame on every token would reload it constantly, so the
   // document is built once the closing tag has arrived.
   const theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
-  const srcDoc = useMemo(() => (streaming ? null : buildDocument(html)), [html, streaming, theme]); // eslint-disable-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/memo-dependencies, t3code/no-manual-memo -- kept as written: it runs per streamed token and was checked in the app; the key stands for the list it is built from; the theme comes from the document
+  const srcDoc = useMemo(() => (streaming ? null : buildDocument(html)), [html, streaming, theme]);
 
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pairs with something outside React: a listener, a timer or the start of a turn
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow) return;
@@ -97,18 +102,48 @@ export function CanvasView({
         data.text.trim() &&
         !disabled
       )
-        send(data.text.slice(0, 4000));
+        setProposed(data.text.slice(0, 4000));
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [send, disabled]);
+  }, [disabled]);
+
+  // A turn that starts meanwhile makes the held message stale.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pairs with something outside React: a listener, a timer or the start of a turn
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- clears a held message when a turn starts
+    if (disabled) setProposed(null);
+  }, [disabled]);
 
   const h = measured ?? height ?? 320;
   return (
     <div className="g-panel g-canvas">
-      {title && (
+      {title && !bare && (
         <div className="g-panel-head">
           <span className="g-panel-label">{title}</span>
+        </div>
+      )}
+      {proposed != null && (
+        <div
+          className="g-canvas-send"
+          role="group"
+          aria-label="This canvas wants to send a message"
+        >
+          <span className="g-canvas-send-label">This canvas wants to send:</span>
+          <q className="g-canvas-send-text">{proposed}</q>
+          <button
+            type="button"
+            className="g-btn g-btn-primary"
+            onClick={() => {
+              send(proposed);
+              setProposed(null);
+            }}
+          >
+            Send
+          </button>
+          <button type="button" className="g-btn g-btn-ghost" onClick={() => setProposed(null)}>
+            Dismiss
+          </button>
         </div>
       )}
       {srcDoc == null ? (

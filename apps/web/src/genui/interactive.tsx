@@ -8,6 +8,7 @@ import { useState, type FormEvent } from "react";
 import type { ElementNode } from "./parser.ts";
 import { useGenUI } from "./context.tsx";
 import { Inline } from "./prose.tsx";
+import { asRecord, idOf, usePersisted } from "./persist.ts";
 import { renderNodes } from "./render.tsx";
 import { elements as childrenNamed, flag, oneOf, str } from "./util.ts";
 
@@ -66,6 +67,7 @@ export function Choices({ node }: { node: ElementNode }) {
           if (variant === "chips") {
             return (
               <button
+                // oxlint-disable-next-line react/no-array-index-key -- rows of a reply have no id and keep their order
                 key={i}
                 type="button"
                 className={`g-chip${on ? " is-on" : ""}`}
@@ -80,6 +82,7 @@ export function Choices({ node }: { node: ElementNode }) {
           }
           return (
             <button
+              // oxlint-disable-next-line react/no-array-index-key -- rows of a reply have no id and keep their order
               key={i}
               type="button"
               className={`g-choice${on ? " is-on" : ""}`}
@@ -137,6 +140,7 @@ export function Actions({ node }: { node: ElementNode }) {
         );
         return (
           <button
+            // oxlint-disable-next-line react/no-array-index-key -- rows of a reply have no id and keep their order
             key={i}
             type="button"
             className={`g-btn g-btn-${variant}${sent === i ? " is-sent" : ""}`}
@@ -221,16 +225,35 @@ function initialValue(f: ElementNode): FieldValue {
   return str(def);
 }
 
+const describeValue = (v: FieldValue) =>
+  typeof v === "boolean"
+    ? v
+      ? "yes"
+      : "no"
+    : Array.isArray(v)
+      ? v.join("/") || "none"
+      : v === ""
+        ? "blank"
+        : String(v);
+
 export function Form({ node }: { node: ElementNode }) {
   const { send, disabled } = useGenUI();
   const fields = childrenNamed(node, "Field");
-  const [values, setValues] = useState<Record<string, FieldValue>>({});
+  const [values, setValues] = usePersisted<Record<string, FieldValue>>(
+    idOf(node.props),
+    "Form",
+    {},
+    (raw) => asRecord(raw) as Record<string, FieldValue> | undefined,
+    (v) =>
+      // oxlint-disable-next-line react/immutability -- forward reference inside a function that runs after render
+      `${str(node.props.title) || "form"}: ${fields.map((f, i) => `${str(f.props.label) || nameOf(f, i)}=${describeValue(v[nameOf(f, i)] ?? initialValue(f))}`).join(", ")}`,
+  );
   const [sent, setSent] = useState(false);
   const locked = disabled || sent || node.streaming;
 
   const nameOf = (f: ElementNode, i: number) => str(f.props.name, `field${i + 1}`);
   const valueOf = (f: ElementNode, i: number) => values[nameOf(f, i)] ?? initialValue(f);
-  const update = (name: string, v: FieldValue) => setValues((prev) => ({ ...prev, [name]: v }));
+  const update = (name: string, v: FieldValue) => setValues({ ...values, [name]: v });
   const isEmpty = (v: FieldValue) => v === "" || (Array.isArray(v) && v.length === 0);
   const missing = fields.some((f, i) => flag(f.props.required) && isEmpty(valueOf(f, i)));
   const columns = Number(node.props.columns) === 2 ? 2 : 1;

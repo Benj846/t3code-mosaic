@@ -1,27 +1,13 @@
 /**
- * Express mode: the same catalog, described and written with fewer tokens.
- *
- * Two ideas, both borrowed from A2UI Express:
- *
- * 1. The prompt lists each component as a one-line signature plus one line of
- *    guidance, instead of a worked example and a paragraph.
- * 2. Lists of records are written as positional rows, so the model does not
- *    repeat every key on every row: ["Rent", 1450, "Needs"] instead of
- *    {"label":"Rent","amount":1450,"group":"Needs"}. The parser turns rows back
- *    into records using the field order declared here, so renderers never see
- *    the difference. The keyed form keeps working.
+ * Express mode: the same catalog described with fewer tokens, as one-line signatures and lists of
+ * records written as positional rows (the idea comes from A2UI Express).
  */
 
 // ── Row specs ───────────────────────────────────────────────────────────────
 
 /**
- * Field order for each list-of-records prop, keyed by component then by prop
- * path ("days.stops" is the `stops` field of each row of `days`).
- *
- * Fields before "+" are positional; "?" marks one that may be left off the end
- * (or skipped with null). Fields after "+" are rare, so they are only ever
- * written by name, in an object at the end of the row. A ":a|b" suffix lists
- * the allowed values and is shown to the model verbatim.
+ * Field order of each list-of-records prop, by component then prop path ("days.stops" is the
+ * `stops` of each row of `days`). "?" ends a field that may be left off; fields after "+" are named.
  */
 export const ROWS: Record<string, Record<string, string>> = {
   Timeline: { items: "time title detail? tone?" },
@@ -287,9 +273,9 @@ export const EXPRESS: Record<string, ExpressEntry> = {
     brief: "A few labelled facts. grid for four or more short ones, inline for one wrapping line.",
   },
   Checklist: {
-    sig: "tickable! rows:items",
+    sig: "id tickable! rows:items",
     brief:
-      "Items that each have a state. tickable makes it a list the reader ticks off themselves (shopping, packing); group puts items under headings.",
+      "Items that each have a state. tickable makes it a list the reader ticks off themselves (shopping, packing), and needs an id to be changed later; group puts items under headings.",
   },
   Progress: {
     sig: "label value max=100 tone hint variant=bar|ring|segments",
@@ -444,7 +430,6 @@ export const EXPRESS: Record<string, ExpressEntry> = {
     brief: 'Tables or types with their fields. ref is "table.column" and draws the relation.',
   },
 
-  // Code
   Code: {
     sig: "lang file lines! start=1 highlight=[line numbers] wrap! >code, literal",
     brief: "Any code or config longer than a few words. highlight the lines you are discussing.",
@@ -466,7 +451,7 @@ export const EXPRESS: Record<string, ExpressEntry> = {
   Canvas: {
     sig: "title height >HTML, literal",
     brief:
-      'Sandboxed HTML, SVG, CSS and JS for a visual no component covers. No external resources. Style with var(--bg) --surface --border --text --muted --accent --success --warning --danger --font --mono; mosaic.send("…") sends a message as the user.',
+      'Sandboxed HTML, SVG, CSS and JS for a visual no component covers. No external resources. Style with var(--bg) --surface --border --text --muted --accent --success --warning --danger --font --mono. It is shown in light and dark, so never mix: take both text and background colours from these, or fix both; mosaic.send("…") sends a message as the user.',
   },
 
   // Interactive
@@ -493,6 +478,16 @@ export const EXPRESS: Record<string, ExpressEntry> = {
   Field: {
     sig: "name label type=text|textarea|number|select|radio|checkboxes|toggle|slider|date options=[strings] default min max step placeholder hint required!",
     brief: "",
+  },
+  Update: {
+    sig: "id",
+    brief:
+      "Changes a component you showed earlier: write only the props that change; they replace the earlier ones. Give a component an id first if you may change it, or if the reader will set its state (ticks, form values): you are told what they changed.",
+  },
+  NewComponent: {
+    sig: "name props brief example={…} >HTML, literal",
+    brief:
+      'Proposes a visual worth using again as a named component of this project, when the user asks for one or you drew a Canvas worth keeping. name is PascalCase; props lists its props the way this list does; brief says when to use it; example is sample props for the preview. The body is plain HTML with no Canvas tag around it, such as <div id="root"></div><script>const { title } = window.props; …</script>; it draws everything, its title included, from window.props (the tag\'s props as a JSON object). The user approves it on the card: do not write the new tag until you are told it was approved.',
   },
 };
 

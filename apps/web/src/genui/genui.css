@@ -4542,3 +4542,125 @@ button.g-json-row:hover {
 .g-image img {
   border-radius: 14px;
 }
+
+/* ── Live components, the board, proposals ───────────────────────────────── */
+
+.g-canvas-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.g-canvas-send-label {
+  color: var(--muted);
+}
+.g-canvas-send-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  quotes: none;
+}
+
+.g-update-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+.g-update-note code {
+  font-family: var(--mono);
+}
+
+.g-live {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.g-live-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.g-live-time {
+  color: var(--muted);
+  font-size: 12px;
+}
+.g-live-error {
+  color: var(--danger);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.g-live-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.g-live-ask code {
+  flex: 1 1 100%;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.g-live-row > .g-btn:first-child {
+  margin-left: -14px;
+}
+.g-table-plain > .g-caption {
+  padding-inline: 2px;
+}
+
+.g-proposal-state {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.g-proposal-props {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.g-reply-tools {
+  margin-top: 8px;
+}
+.g-reply-tools .g-copy {
+  margin-left: -8px;
+}
+
+.g-board-pins {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.g-pin {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.g-pin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.g-pin-head .g-live-time {
+  overflow-wrap: anywhere;
+}

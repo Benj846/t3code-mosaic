@@ -284,6 +284,7 @@ import {
 } from "@t3tools/provider-core/server/notification";
 import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
 import { buildGenUIPrompt } from "@t3tools/genui/prompt";
+import { withGenUIContext } from "../../genui/GenUIStore.ts";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
@@ -16022,7 +16023,11 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
               turnInput.message.text,
               compileClaudeModelSelection(turnInput.modelSelection, modelCatalog).promptEffort,
             );
-            const appContext = turnInput.appContext ?? [];
+            const appContext = withGenUIContext(turnInput.appContext, {
+              attachmentsDir,
+              threadId: turnInput.threadId,
+              projectId: turnInput.appThread.projectId,
+            });
             const delivered = deliveredAppContext.get(nativeThreadId);
             let appContextSent = false;
             const userMessage =
@@ -16640,7 +16645,11 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
               Effect.provideService(Path.Path, path),
             );
             // Notes this turn's prompt or an earlier steer already carried are not sent again.
-            const appContext = turnInput.appContext ?? [];
+            const appContext = withGenUIContext(turnInput.appContext, {
+              attachmentsDir,
+              threadId: turnInput.threadId,
+              projectId: currentTurn.input.appThread.projectId,
+            });
             const seenAppContext =
               currentTurn.appContextOffered ?? deliveredAppContext.get(existing.nativeThreadId);
             const userMessage = withClaudeAppContext(
