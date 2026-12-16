@@ -2,6 +2,7 @@
 // tags renders as generative UI; everything else keeps T3's markdown renderer untouched.
 import { parseScopedThreadKey } from "@t3tools/client-runtime/environment";
 import { commandKey, commandKeys } from "@t3tools/genui/state";
+import { T, useGT, useMessages } from "gt-react";
 import { useRef, type ComponentProps } from "react";
 import ChatMarkdown from "../components/ChatMarkdown";
 import { openGenUIBoard } from "./boardStore";
@@ -32,6 +33,8 @@ function GenUIReply({
   readonly text: string;
   readonly streaming: boolean;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   const sender = useGenUISender(threadKey);
   const { saved, facts, busy, errors } = useGenUIThread(threadKey);
   const environmentId = parseScopedThreadKey(threadKey)?.environmentId ?? null;
@@ -84,8 +87,8 @@ function GenUIReply({
   };
 
   const save = () => {
-    if (root.current && confirm(`${EXPORT_NOTICE}\n\nSave this reply as a file?`))
-      exportReply(root.current, document.title || "T3 Code reply");
+    if (root.current && confirm(`${m(EXPORT_NOTICE)}\n\n${gt`Save this reply as a file?`}`))
+      exportReply(root.current, document.title || gt`T3 Code reply`);
   };
 
   return (
@@ -100,9 +103,9 @@ function GenUIReply({
             className="g-copy"
             onClick={save}
             // oxlint-disable-next-line t3code/no-native-title-tooltip -- short hint on a button; exported replies have no tooltip provider
-            title="Save this reply as one file that opens in any browser"
+            title={gt`Save this reply as one file that opens in any browser`}
           >
-            Export
+            <T context="verb, saves the reply as a file">Export</T>
           </button>
         </div>
       )}

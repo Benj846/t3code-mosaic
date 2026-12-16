@@ -23579,5 +23579,276 @@
     "Sur cette machine, mettez T3 Code à jour manuellement vers la version ",
     ["version"],
     "."
-  ]
+  ],
+  "0be511fee6d1cefa": ["Retirer « ", ["title"], " » du tableau ?"],
+  "a07760a8f8bb5d22": "Tableau",
+  "8e8770bbeeaa80be": "Retirer",
+  "18c1caef597c2cbb": "Rien n'est encore épinglé. Quand une réponse contient un tableau ou un graphique avec un bouton Actualiser, Épingler le conserve ici.",
+  "6f8eefa313730939": "Tableau",
+  "a7bddc3e4eaba647": "Tableaux et graphiques épinglés depuis un fil. Actualiser relance la commande exécutée par l'agent, dans le dossier de son projet.",
+  "ac887bd1f2c14265": "Enregistrer cette réponse dans un fichier ?",
+  "aead152700119d0f": "Réponse T3 Code",
+  "7d2e0145f3893196": "Enregistrer cette réponse dans un seul fichier lisible par tous les navigateurs",
+  "9b90af4df0ad9b1b": "Exporter",
+  "04c49f852e709fd4": "Ce canevas veut envoyer un message",
+  "7b44b001ef34e7e5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Dessin en cours… ", ["size"], " caractère"],
+        "other": ["Dessin en cours… ", ["size"], " caractères"]
+      }
+    ]
+  ],
+  "fb5c8f81e8083f72": "Canevas",
+  "bd0884c1d7cd5795": "Ce canevas veut envoyer :",
+  "5cb0d832c71529c8": "Envoyer",
+  "a3f468d5fe96777f": "départ",
+  "bb6de86c2d831a9b": [["percent"], " % du départ"],
+  "30fdd1ea95d86375": [["percent"], " % de l'étape précédente"],
+  "02061f38a516026a": "Autres",
+  "7d589182a590d1d5": [["percent"], " % du total"],
+  "12402fbf75518bb3": [["percent"], " % de ", ["stage"]],
+  "83ef0158ec0a3e9c": "aucune donnée",
+  "1495e298256da6f3": ["total ", { "t": "b", "i": 1, "c": { "i": 2, "v": "v" } }],
+  "8e49124d14cd96b4": "La largeur représente le volume. Survolez une bande ou une étape pour voir sa valeur.",
+  "148d233057f1b536": "Point",
+  "5932db780b7da190": "total",
+  "53d734cef5eec7de": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " valeur · médiane ", ["median"], " · plage ", ["low"], "–", ["high"]],
+        "other": [["count"], " valeurs · médiane ", ["median"], " · plage ", ["low"], "–", ["high"]]
+      }
+    ]
+  ],
+  "53c0606901c69a69": "Total",
+  "39bed9d0ea73b731": "texte",
+  "ca4299a727540260": [
+    [
+      "count",
+      "plural",
+      { "one": ["il y a ", ["count"], " jour"], "other": ["il y a ", ["count"], " jours"] }
+    ]
+  ],
+  "1cbd9311710f2152": [
+    [
+      "count",
+      "plural",
+      { "one": ["Dans ", ["count"], " semaine"], "other": ["Dans ", ["count"], " semaines"] }
+    ]
+  ],
+  "90234812cdb0b897": [
+    [
+      "count",
+      "plural",
+      { "one": ["il y a ", ["count"], " semaine"], "other": ["il y a ", ["count"], " semaines"] }
+    ]
+  ],
+  "f6007a47d8d70bb9": [
+    [
+      "count",
+      "plural",
+      { "one": ["Dans ", ["count"], " mois"], "other": ["Dans ", ["count"], " mois"] }
+    ]
+  ],
+  "35f4fa2dd8abd7b7": [
+    [
+      "count",
+      "plural",
+      { "one": ["il y a ", ["count"], " mois"], "other": ["il y a ", ["count"], " mois"] }
+    ]
+  ],
+  "993709c8abc559b7": [
+    [
+      "count",
+      "plural",
+      { "one": ["Dans ", ["count"], " an"], "other": ["Dans ", ["count"], " ans"] }
+    ]
+  ],
+  "98bba924ffa5c9b8": [
+    [
+      "count",
+      "plural",
+      { "one": ["il y a ", ["count"], " an"], "other": ["il y a ", ["count"], " ans"] }
+    ]
+  ],
+  "481c4287ed5320ed": "Hier",
+  "4b12159ac5af9579": "Dans un an",
+  "81fe8d0573055622": "il y a un an",
+  "8a7f472ea78c78e6": "Ensoleillé",
+  "aa243f9dd009e2c6": "Dégagé",
+  "631f0e4431b78863": "Partiellement nuageux",
+  "f4759c2fc6c832b3": "Nuageux",
+  "ea1a748871dd038d": "Pluie",
+  "8577f8f8f059e1a2": "Averses",
+  "d1c3b22d2fb4214b": "Orages",
+  "a1336e239a66f3f0": "Neige",
+  "04cadb11f24a5152": "Brouillard",
+  "8f8683ceed8665c4": "Venteux",
+  "98ede89861cb974b": "Brouillon d'e-mail",
+  "b30aabd82b402ddd": "Brouillon de message",
+  "40d4b6c1165d5919": "Brouillon de publication",
+  "e9bd4397b22b580a": "Brouillon de lettre",
+  "fb4dff675a30b201": [["value"], " sur ", ["max"]],
+  "bdf7c07655d4d01d": "Choisir",
+  "cfa4067566b32cf0": "Portions",
+  "832a11fecac77471": "Moins de portions",
+  "7543b0e4154fd287": [
+    ["count", "plural", { "one": [["count"], " portion"], "other": [["count"], " portions"] }]
+  ],
+  "44f28a519e70cdc1": "Plus de portions",
+  "cd3e203f0868964f": ["Étape ", ["number"], ", terminée"],
+  "61d076c55f6de18b": ["Étape ", ["number"]],
+  "e52490634b791d2e": ["Jour ", ["number"]],
+  "2da179d57f313f16": "Gratuit",
+  "95058d3caa486745": "Rien de prévu",
+  "4c1effa647ffe7e9": "Événement",
+  "21990630b1632f75": [["day"], " · toute la journée"],
+  "e1f8ae97bacdd76d": [["from"], " à ", ["to"]],
+  "708eeed203e6f8bd": [["day"], " · ", ["from"], " à ", ["to"]],
+  "d492043e89dc14ac": "Météo",
+  "146421e77ea4a9ff": ["Ressenti ", ["temperature"]],
+  "0c0d290a428617c6": [["percent"], " % de pluie"],
+  "51943f1d16b2d1d4": ["Total par ", ["period"]],
+  "6bbb9df581093bd4": "Total",
+  "d7181ccfb5be0be3": "Il manque",
+  "aace4ca49a59bdbd": "Reste",
+  "9f8bc56abd940ec9": [["amount"], " de trop"],
+  "50db6248ba623631": ["sur ", ["amount"]],
+  "483abfbaf3674342": "Ingrédients",
+  "5e00c6d8bfe9c332": "Préparation",
+  "7009cea5d5f34276": "Par portion",
+  "e1cffb1aa05051d2": ["Environ ", { "t": "b", "i": 1, "c": { "i": 2, "v": "v" } }, " au total"],
+  "b9ef176648a0b8d5": "Ajouter au calendrier",
+  "b5329c90a05288f5": "Revenus",
+  "ba69b771362d9182": "Ouvrir dans la messagerie",
+  "1793e7d760c33f11": "À",
+  "1fdda88cacc105ca": "Objet",
+  "a56130fccba278df": "Modifier :",
+  "5dc4a8f3913b8bcc": "Similaires",
+  "2975aa591357f644": "Origine",
+  "4d75f28b06dfd399": "Ce fichier est un instantané d'une réponse. Il peut contenir des chemins de fichiers, du code ou des données de votre projet : vérifiez-le avant de le partager.",
+  "dbc627664088378c": ["Exporté le ", ["date"], "."],
+  "411837c6bcdc17d0": ["Section ", ["number"]],
+  "3a5112b34f8524e7": ["Impossible de charger ", ["name"]],
+  "09b1d3f3fd2c09f1": "Impossible de charger l'image",
+  "f10d3b69032abd76": "Choisi",
+  "566e8ffb3873ff05": ["Colonne ", ["number"]],
+  "5cfea25ea254da74": [
+    ["count", "plural", { "one": [["count"], " clé"], "other": [["count"], " clés"] }]
+  ],
+  "11d5dfac5ef61fdf": ["… ", ["count"], " de plus"],
+  "39414ec2c58daf10": "Aucune image",
+  "25f457f910ba96b7": "Recommandé",
+  "b831a982dfced3b1": "Rien ici",
+  "7c71ff0b4f00c257": ["Confirmer (", ["count"], ")"],
+  "423bf0fb5c489b8d": "Confirmer",
+  "930b656babcc7cea": "Confirmation",
+  "eb84517c95dccad2": "Envoyer",
+  "e0fa8467de2351b0": "Relancer la commande et mettre ceci à jour avec sa sortie",
+  "1ddcf78b0e8cc4ae": "Ouvrir le tableau",
+  "5f7b172abedab80b": "Conserver sur le tableau",
+  "6edc659a77ec5583": "Épinglé",
+  "d18a9eb3245339fa": "Épingler",
+  "2f2ea701220e5166": ["Mis à jour à ", ["time"]],
+  "387a6da55506e66b": "Autoriser l'exécution de cette commande",
+  "02310abbc3b03e51": ["Exécuter ceci dans ", ["folder"], " ?"],
+  "1a6986e1fa989d5e": "Actualiser",
+  "e61923c4bc5b918d": "Exécuter",
+  "0b8f4d9ba943c9d2": "Le nom doit être en PascalCase, composé de lettres et de chiffres, et compter de 3 à 32 caractères.",
+  "47ddd3bbc3e12e6f": "C'est le nom d'un composant intégré. Il faut un autre nom.",
+  "eb6536f085e4d46d": "Le résumé doit indiquer quand l'utiliser, en 300 caractères maximum.",
+  "5f3c42bb813820d0": "La liste des propriétés est trop longue.",
+  "6f9794df9d0a1698": "Le modèle est vide.",
+  "cd5865571f88bd01": "Le modèle est trop long.",
+  "982a06319b9f53a9": "Le modèle ne peut pas intégrer d'autres pages ni modifier le cadre.",
+  "e258bd4d3514b68d": "Écriture…",
+  "a8989a9117d81f8e": "Impossible à ajouter",
+  "89ba769717cd634e": "Ajouté à ce projet",
+  "3cbc97f9fabbdbea": "Abandonné",
+  "a069b8e067b76254": "En attente de votre décision",
+  "d9e421c77fa5e5fc": "Aperçu avec des valeurs d'exemple",
+  "8d26dc59ae9b25e0": "Aperçu sans valeurs",
+  "c308e920ea5b5be3": "Afficher l'aperçu",
+  "b0af952106ce32a9": ["Nouveau composant : ", { "i": 1, "v": "v" }],
+  "4e2ce598513a8610": "Ajouter à ce projet",
+  "eebe2ed52fb63ea6": "Abandonner",
+  "770319778f5485bc": "Retirer de ce projet",
+  "43919adceacaba39": ["Onglet ", ["number"]],
+  "a0e5d69be788a5ed": [
+    ["trend", "select", { "down": "en baisse", "other": "stable", "up": "en hausse" }]
+  ],
+  "c748d716efa74c00": [["done"], " sur ", ["total"], " terminés"],
+  "f9b7d337115d3929": [
+    "Rien ne s'appelle ",
+    { "t": "code", "i": 1, "c": { "i": 2, "v": "v" } },
+    " ici, cette mise à jour n'a donc rien changé."
+  ],
+  "cba7b2615f886184": [{ "t": "code", "i": 1, "c": { "i": 2, "v": "v" } }, " mis à jour"],
+  "0d050d10c58fa582": "Écriture",
+  "87fcd39b290ca55a": ["Impossible d'afficher ce ", { "i": 1, "v": "v" }, "."],
+  "068211258e6082e4": "Filtrer les lignes",
+  "6066e550af466e1a": [["shown"], " sur ", ["total"]],
+  "41e55266d9ff50cc": [
+    ["count", "plural", { "one": [["count"], " ligne"], "other": [["count"], " lignes"] }]
+  ],
+  "4758d3e7a5b76ec3": [["from"], "–", ["to"], " sur ", ["total"]],
+  "3b91d6d1e68b5a8c": "Aucune ligne ne correspond",
+  "913251ddf834a683": "Précédente",
+  "9ee408ba769a1e28": "Suivante",
+  "d8f87d2ce48fd729": "T3 Code n'est pas connecté à cet environnement.",
+  "69f6a9edac71e3de": "Cette connexion n'est pas autorisée à faire cela.",
+  "e4faed73870b2eac": "T3 Code n'a pas pu joindre cet environnement.",
+  "d9ca8afe56cbb802": "Ce fil n'a pas encore commencé.",
+  "96a0a1b26a06fb64": "Utiliser ces chiffres",
+  "14eae3590bb1b6ba": "Quiz",
+  "e3d376ec3936fbdb": "Terminé",
+  "8317138e30926cda": [["score"], " sur ", ["total"]],
+  "6f99840b826a7d75": "Tout est juste.",
+  "f1448694023b307b": [["count"], " à revoir."],
+  "02b6d105dadf18b4": "Revoir mes erreurs",
+  "d6c46a2c0a5590bf": ["Question ", ["number"], " sur ", ["total"]],
+  "085ae1ec3dfd1ec4": "Correct.",
+  "9242131c5c7d3dbc": "Pas tout à fait.",
+  "197141bef1ae79ad": "Voir mon score",
+  "748e636417504a77": "Suivante",
+  "36125dd7ac129b9c": "Cartes mémoire",
+  "f925e91b02158dcc": [["learned"], " sur ", ["total"], " apprises"],
+  "66a69ebdde97acaa": "Cartes apprises",
+  "c630847d86c45522": ["Les ", ["count"], " sont apprises."],
+  "7ce25a52320c53b4": "Réponse",
+  "e2b4fe645e16ce88": "Question",
+  "218f2f811001c19a": "Cliquez pour revoir la question",
+  "7a1b3ca0d75d9fff": "Cliquez pour afficher la réponse",
+  "6ebea74e490444c7": "Temps écoulé",
+  "e89e8f654db44828": "Mettre en pause",
+  "266114e511802460": "Reprendre",
+  "f7a8786d4b21f1bb": "Démarrer",
+  "6264f76f3a7d3c52": "Réinitialiser le minuteur",
+  "f64b965fb325df6b": "Mettre le minuteur en pause",
+  "601c824dbfadf9db": "Démarrer le minuteur",
+  "339403878983aace": "Terminé",
+  "a01b41603a7b8612": "Réinitialiser",
+  "809da88b8998d886": "Recommencer",
+  "fb2899af33ec7cfb": "Indice :",
+  "2a865d3338a13120": "Mélanger",
+  "3887d0400ed9b5fc": "À revoir plus tard",
+  "0ee1aae69d3cb0d4": "Je la connais",
+  "9e36e1cc8adec168": "Réinitialiser",
+  "a9b0954c0176fa7b": [["percent"], " % terminé"],
+  "00131d2fdc79098d": ["propre ", ["value"]],
+  "4ac1e37d34982ec4": "La largeur représente le temps total ; un remplissage plus soutenu indique plus de temps dans le cadre lui-même. Cliquez sur un cadre pour zoomer.",
+  "58686a37e9d65fbe": ["Zoom sur ", ["name"], "."],
+  "ab3a87cb5e8450b3": "Réinitialiser le zoom",
+  "6d949376b5e94884": ["ligne ", ["number"]],
+  "e4a722a378442c79": ["lignes ", ["from"], "–", ["to"]],
+  "af52301cc40d02ae": [["current"], " sur ", ["total"]],
+  "61131dfd48c9ef0b": "Précédente",
+  "9b2420879703e7fb": "Suivante",
+  "e2bacd6321b17abc": ["+ ", ["count"], " de plus"],
+  "073c10a8e5c0b793": "Aucune valeur d'exemple n'a été fournie, l'aperçu ci-dessous peut donc être vide."
 }

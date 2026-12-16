@@ -25150,5 +25150,370 @@
   "50423d47fe8e463f": "Ta kopia nie może instalować aktualizacji. Uruchom plik AppImage bezpośrednio lub zainstaluj pakiet .deb w Ubuntu lub Debianie.",
   "c38ec1ad5100c82e": "Wymagana ręczna aktualizacja",
   "bfd4ecb7c3b3287e": "Otwórz stronę pobierania",
-  "f463760dbdf1e4fa": ["Zaktualizuj ręcznie T3 Code do wersji ", ["version"], " na tym komputerze."]
+  "f463760dbdf1e4fa": [
+    "Zaktualizuj ręcznie T3 Code do wersji ",
+    ["version"],
+    " na tym komputerze."
+  ],
+  "0be511fee6d1cefa": ["Usunąć „", ["title"], "” z tablicy?"],
+  "a07760a8f8bb5d22": "Tablica",
+  "8e8770bbeeaa80be": "Usuń",
+  "18c1caef597c2cbb": "Nic jeszcze nie przypięto. Gdy odpowiedź zawiera tabelę lub wykres z przyciskiem Odśwież, opcja Przypnij zachowa je tutaj.",
+  "6f8eefa313730939": "Tablica",
+  "a7bddc3e4eaba647": "Tabele i wykresy przypięte z wątku. Odśwież ponownie uruchamia polecenie agenta w folderze jego projektu.",
+  "ac887bd1f2c14265": "Zapisać tę odpowiedź jako plik?",
+  "aead152700119d0f": "Odpowiedź T3 Code",
+  "7d2e0145f3893196": "Zapisz tę odpowiedź jako jeden plik, który otworzy każda przeglądarka",
+  "9b90af4df0ad9b1b": "Eksportuj",
+  "04c49f852e709fd4": "To płótno chce wysłać wiadomość",
+  "7b44b001ef34e7e5": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Rysowanie… ", ["size"], " znaki"],
+        "many": ["Rysowanie… ", ["size"], " znaków"],
+        "one": ["Rysowanie… ", ["size"], " znak"],
+        "other": ["Rysowanie… ", ["size"], " znaku"]
+      }
+    ]
+  ],
+  "fb5c8f81e8083f72": "Płótno",
+  "bd0884c1d7cd5795": "To płótno chce wysłać:",
+  "5cb0d832c71529c8": "Wyślij",
+  "a3f468d5fe96777f": "początek",
+  "bb6de86c2d831a9b": [["percent"], "% początku"],
+  "30fdd1ea95d86375": [["percent"], "% poprzedniego etapu"],
+  "02061f38a516026a": "Inne",
+  "7d589182a590d1d5": [["percent"], "% całości"],
+  "12402fbf75518bb3": [["percent"], "% z ", ["stage"]],
+  "83ef0158ec0a3e9c": "brak danych",
+  "1495e298256da6f3": ["razem ", { "t": "b", "i": 1, "c": { "i": 2, "v": "v" } }],
+  "8e49124d14cd96b4": "Szerokość oznacza wielkość. Najedź na pasmo lub etap, aby zobaczyć wartość.",
+  "148d233057f1b536": "Punkt",
+  "5932db780b7da190": "razem",
+  "53d734cef5eec7de": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [
+          ["count"],
+          " wartości · mediana ",
+          ["median"],
+          " · zakres ",
+          ["low"],
+          "–",
+          ["high"]
+        ],
+        "many": [
+          ["count"],
+          " wartości · mediana ",
+          ["median"],
+          " · zakres ",
+          ["low"],
+          "–",
+          ["high"]
+        ],
+        "one": [["count"], " wartość · mediana ", ["median"], " · zakres ", ["low"], "–", ["high"]],
+        "other": [
+          ["count"],
+          " wartości · mediana ",
+          ["median"],
+          " · zakres ",
+          ["low"],
+          "–",
+          ["high"]
+        ]
+      }
+    ]
+  ],
+  "53c0606901c69a69": "Razem",
+  "39bed9d0ea73b731": "tekst",
+  "ca4299a727540260": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " dni temu"],
+        "many": [["count"], " dni temu"],
+        "one": [["count"], " dzień temu"],
+        "other": [["count"], " dnia temu"]
+      }
+    ]
+  ],
+  "1cbd9311710f2152": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Za ", ["count"], " tygodnie"],
+        "many": ["Za ", ["count"], " tygodni"],
+        "one": ["Za ", ["count"], " tydzień"],
+        "other": ["Za ", ["count"], " tygodnia"]
+      }
+    ]
+  ],
+  "90234812cdb0b897": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " tygodnie temu"],
+        "many": [["count"], " tygodni temu"],
+        "one": [["count"], " tydzień temu"],
+        "other": [["count"], " tygodnia temu"]
+      }
+    ]
+  ],
+  "f6007a47d8d70bb9": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Za ", ["count"], " miesiące"],
+        "many": ["Za ", ["count"], " miesięcy"],
+        "one": ["Za ", ["count"], " miesiąc"],
+        "other": ["Za ", ["count"], " miesiąca"]
+      }
+    ]
+  ],
+  "35f4fa2dd8abd7b7": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " miesiące temu"],
+        "many": [["count"], " miesięcy temu"],
+        "one": [["count"], " miesiąc temu"],
+        "other": [["count"], " miesiąca temu"]
+      }
+    ]
+  ],
+  "993709c8abc559b7": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Za ", ["count"], " lata"],
+        "many": ["Za ", ["count"], " lat"],
+        "one": ["Za ", ["count"], " rok"],
+        "other": ["Za ", ["count"], " roku"]
+      }
+    ]
+  ],
+  "98bba924ffa5c9b8": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " lata temu"],
+        "many": [["count"], " lat temu"],
+        "one": [["count"], " rok temu"],
+        "other": [["count"], " roku temu"]
+      }
+    ]
+  ],
+  "481c4287ed5320ed": "Wczoraj",
+  "4b12159ac5af9579": "Za rok",
+  "81fe8d0573055622": "rok temu",
+  "8a7f472ea78c78e6": "Słonecznie",
+  "aa243f9dd009e2c6": "Bezchmurnie",
+  "631f0e4431b78863": "Częściowe zachmurzenie",
+  "f4759c2fc6c832b3": "Pochmurno",
+  "ea1a748871dd038d": "Deszcz",
+  "8577f8f8f059e1a2": "Przelotne opady",
+  "d1c3b22d2fb4214b": "Burze",
+  "a1336e239a66f3f0": "Śnieg",
+  "04cadb11f24a5152": "Mgła",
+  "8f8683ceed8665c4": "Wietrznie",
+  "98ede89861cb974b": "Szkic e-maila",
+  "b30aabd82b402ddd": "Szkic wiadomości",
+  "40d4b6c1165d5919": "Szkic posta",
+  "e9bd4397b22b580a": "Szkic listu",
+  "fb4dff675a30b201": [["value"], " na ", ["max"]],
+  "bdf7c07655d4d01d": "Wybierz",
+  "cfa4067566b32cf0": "Porcje",
+  "832a11fecac77471": "Mniej porcji",
+  "7543b0e4154fd287": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " porcje"],
+        "many": [["count"], " porcji"],
+        "one": [["count"], " porcja"],
+        "other": [["count"], " porcji"]
+      }
+    ]
+  ],
+  "44f28a519e70cdc1": "Więcej porcji",
+  "cd3e203f0868964f": ["Krok ", ["number"], ", gotowe"],
+  "61d076c55f6de18b": ["Krok ", ["number"]],
+  "e52490634b791d2e": ["Dzień ", ["number"]],
+  "2da179d57f313f16": "Bezpłatnie",
+  "95058d3caa486745": "Brak planów",
+  "4c1effa647ffe7e9": "Wydarzenie",
+  "21990630b1632f75": [["day"], " · cały dzień"],
+  "e1f8ae97bacdd76d": [["from"], " – ", ["to"]],
+  "708eeed203e6f8bd": [["day"], " · ", ["from"], " – ", ["to"]],
+  "d492043e89dc14ac": "Pogoda",
+  "146421e77ea4a9ff": ["Odczuwalna ", ["temperature"]],
+  "0c0d290a428617c6": [["percent"], "% szans na deszcz"],
+  "51943f1d16b2d1d4": ["Razem na ", ["period"]],
+  "6bbb9df581093bd4": "Razem",
+  "d7181ccfb5be0be3": "Brakuje",
+  "aace4ca49a59bdbd": "Zostaje",
+  "9f8bc56abd940ec9": [["amount"], " ponad limit"],
+  "50db6248ba623631": ["z ", ["amount"]],
+  "483abfbaf3674342": "Składniki",
+  "5e00c6d8bfe9c332": "Przygotowanie",
+  "7009cea5d5f34276": "Na porcję",
+  "e1cffb1aa05051d2": ["Łącznie około ", { "t": "b", "i": 1, "c": { "i": 2, "v": "v" } }],
+  "b9ef176648a0b8d5": "Dodaj do kalendarza",
+  "b5329c90a05288f5": "Przychód",
+  "ba69b771362d9182": "Otwórz w poczcie",
+  "1793e7d760c33f11": "Do",
+  "1fdda88cacc105ca": "Temat",
+  "a56130fccba278df": "Zmień:",
+  "5dc4a8f3913b8bcc": "Podobne",
+  "2975aa591357f644": "Pochodzenie",
+  "4d75f28b06dfd399": "Ten plik to migawka odpowiedzi. Może zawierać ścieżki plików, kod lub dane z Twojego projektu: sprawdź go przed udostępnieniem.",
+  "dbc627664088378c": ["Wyeksportowano ", ["date"], "."],
+  "411837c6bcdc17d0": ["Sekcja ", ["number"]],
+  "3a5112b34f8524e7": ["Nie udało się wczytać: ", ["name"]],
+  "09b1d3f3fd2c09f1": "Nie udało się wczytać obrazu",
+  "f10d3b69032abd76": "Wybrano",
+  "566e8ffb3873ff05": ["Kolumna ", ["number"]],
+  "5cfea25ea254da74": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " klucze"],
+        "many": [["count"], " kluczy"],
+        "one": [["count"], " klucz"],
+        "other": [["count"], " klucza"]
+      }
+    ]
+  ],
+  "11d5dfac5ef61fdf": ["… jeszcze ", ["count"]],
+  "39414ec2c58daf10": "Brak obrazu",
+  "25f457f910ba96b7": "Zalecane",
+  "b831a982dfced3b1": "Nic tu nie ma",
+  "7c71ff0b4f00c257": ["Potwierdź (", ["count"], ")"],
+  "423bf0fb5c489b8d": "Potwierdź",
+  "930b656babcc7cea": "Potwierdzenie",
+  "eb84517c95dccad2": "Prześlij",
+  "e0fa8467de2351b0": "Uruchom polecenie ponownie i zaktualizuj to jego wynikiem",
+  "1ddcf78b0e8cc4ae": "Otwórz tablicę",
+  "5f7b172abedab80b": "Zachowaj na tablicy",
+  "6edc659a77ec5583": "Przypięto",
+  "d18a9eb3245339fa": "Przypnij",
+  "2f2ea701220e5166": ["Zaktualizowano o ", ["time"]],
+  "387a6da55506e66b": "Zezwól na uruchomienie tego polecenia",
+  "02310abbc3b03e51": ["Uruchomić w ", ["folder"], "?"],
+  "1a6986e1fa989d5e": "Odśwież",
+  "e61923c4bc5b918d": "Uruchom",
+  "0b8f4d9ba943c9d2": "Nazwa musi składać się z liter i cyfr w zapisie PascalCase i mieć od 3 do 32 znaków.",
+  "47ddd3bbc3e12e6f": "To nazwa wbudowanego komponentu. Potrzebna jest inna nazwa.",
+  "eb6536f085e4d46d": "Opis musi mówić, kiedy używać komponentu, w najwyżej 300 znakach.",
+  "5f3c42bb813820d0": "Lista właściwości jest za długa.",
+  "6f9794df9d0a1698": "Szablon jest pusty.",
+  "cd5865571f88bd01": "Szablon jest za długi.",
+  "982a06319b9f53a9": "Szablon nie może osadzać innych stron ani zmieniać ramki.",
+  "e258bd4d3514b68d": "Pisanie…",
+  "a8989a9117d81f8e": "Nie można dodać",
+  "89ba769717cd634e": "Dodano do tego projektu",
+  "3cbc97f9fabbdbea": "Odrzucono",
+  "a069b8e067b76254": "Czeka na Ciebie",
+  "d9e421c77fa5e5fc": "Podgląd z przykładowymi wartościami",
+  "8d26dc59ae9b25e0": "Podgląd bez wartości",
+  "c308e920ea5b5be3": "Pokaż podgląd",
+  "b0af952106ce32a9": ["Nowy komponent: ", { "i": 1, "v": "v" }],
+  "4e2ce598513a8610": "Dodaj do tego projektu",
+  "eebe2ed52fb63ea6": "Odrzuć",
+  "770319778f5485bc": "Usuń z tego projektu",
+  "43919adceacaba39": ["Karta ", ["number"]],
+  "a0e5d69be788a5ed": [
+    ["trend", "select", { "down": "trend spadkowy", "other": "bez zmian", "up": "trend rosnący" }]
+  ],
+  "c748d716efa74c00": ["Gotowe: ", ["done"], " z ", ["total"]],
+  "f9b7d337115d3929": [
+    "Nic tutaj nie nazywa się ",
+    { "t": "code", "i": 1, "c": { "i": 2, "v": "v" } },
+    ", więc ta aktualizacja niczego nie zmieniła."
+  ],
+  "cba7b2615f886184": ["Zaktualizowano ", { "t": "code", "i": 1, "c": { "i": 2, "v": "v" } }],
+  "0d050d10c58fa582": "Pisanie",
+  "87fcd39b290ca55a": ["Nie udało się wyświetlić: ", { "i": 1, "v": "v" }, "."],
+  "068211258e6082e4": "Filtruj wiersze",
+  "6066e550af466e1a": [["shown"], " z ", ["total"]],
+  "41e55266d9ff50cc": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " wiersze"],
+        "many": [["count"], " wierszy"],
+        "one": [["count"], " wiersz"],
+        "other": [["count"], " wiersza"]
+      }
+    ]
+  ],
+  "4758d3e7a5b76ec3": [["from"], "–", ["to"], " z ", ["total"]],
+  "3b91d6d1e68b5a8c": "Brak pasujących wierszy",
+  "913251ddf834a683": "Poprzednia",
+  "9ee408ba769a1e28": "Następna",
+  "d8f87d2ce48fd729": "T3 Code nie jest połączony z tym środowiskiem.",
+  "69f6a9edac71e3de": "To połączenie nie ma do tego uprawnień.",
+  "e4faed73870b2eac": "T3 Code nie może połączyć się z tym środowiskiem.",
+  "d9ca8afe56cbb802": "Ten wątek jeszcze się nie rozpoczął.",
+  "96a0a1b26a06fb64": "Użyj tych liczb",
+  "14eae3590bb1b6ba": "Quiz",
+  "e3d376ec3936fbdb": "Zakończono",
+  "8317138e30926cda": [["score"], " z ", ["total"]],
+  "6f99840b826a7d75": "Wszystko dobrze.",
+  "f1448694023b307b": ["Do powtórki: ", ["count"], "."],
+  "02b6d105dadf18b4": "Omów moje błędy",
+  "d6c46a2c0a5590bf": ["Pytanie ", ["number"], " z ", ["total"]],
+  "085ae1ec3dfd1ec4": "Dobrze.",
+  "9242131c5c7d3dbc": "Nie do końca.",
+  "197141bef1ae79ad": "Zobacz mój wynik",
+  "748e636417504a77": "Dalej",
+  "36125dd7ac129b9c": "Fiszki",
+  "f925e91b02158dcc": ["Opanowane: ", ["learned"], " z ", ["total"]],
+  "66a69ebdde97acaa": "Opanowane fiszki",
+  "c630847d86c45522": ["Opanowano wszystkie (", ["count"], ")."],
+  "7ce25a52320c53b4": "Odpowiedź",
+  "e2b4fe645e16ce88": "Pytanie",
+  "218f2f811001c19a": "Kliknij, aby ponownie zobaczyć pytanie",
+  "7a1b3ca0d75d9fff": "Kliknij, aby zobaczyć odpowiedź",
+  "6ebea74e490444c7": "Czas minął",
+  "e89e8f654db44828": "Wstrzymaj",
+  "266114e511802460": "Wznów",
+  "f7a8786d4b21f1bb": "Uruchom",
+  "6264f76f3a7d3c52": "Resetuj minutnik",
+  "f64b965fb325df6b": "Wstrzymaj minutnik",
+  "601c824dbfadf9db": "Uruchom minutnik",
+  "339403878983aace": "Gotowe",
+  "a01b41603a7b8612": "Resetuj",
+  "809da88b8998d886": "Zacznij od nowa",
+  "fb2899af33ec7cfb": "Podpowiedź:",
+  "2a865d3338a13120": "Potasuj",
+  "3887d0400ed9b5fc": "Powtórz później",
+  "0ee1aae69d3cb0d4": "Umiem",
+  "9e36e1cc8adec168": "Resetuj",
+  "a9b0954c0176fa7b": ["Ukończono ", ["percent"], "%"],
+  "00131d2fdc79098d": ["własny ", ["value"]],
+  "4ac1e37d34982ec4": "Szerokość to łączny czas; mocniejsze wypełnienie oznacza więcej czasu w samej ramce. Kliknij ramkę, aby powiększyć.",
+  "58686a37e9d65fbe": ["Powiększono: ", ["name"], "."],
+  "ab3a87cb5e8450b3": "Resetuj powiększenie",
+  "6d949376b5e94884": ["wiersz ", ["number"]],
+  "e4a722a378442c79": ["wiersze ", ["from"], "–", ["to"]],
+  "af52301cc40d02ae": [["current"], " z ", ["total"]],
+  "61131dfd48c9ef0b": "Wstecz",
+  "9b2420879703e7fb": "Dalej",
+  "e2bacd6321b17abc": ["+ jeszcze ", ["count"]],
+  "073c10a8e5c0b793": "Nie podano przykładowych wartości, więc podgląd poniżej może być pusty."
 }

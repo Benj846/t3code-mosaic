@@ -15,6 +15,7 @@ import {
   type ThreadGenUIState,
   type UIStateEntry,
 } from "@t3tools/genui/state";
+import { msg } from "gt-react";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { useSyncExternalStore } from "react";
@@ -22,6 +23,7 @@ import { Atom, AtomRegistry } from "effect/reactivity";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "../rpc/atomRegistry";
+import { m } from "../i18n/messages";
 import { environmentSession } from "../state/session";
 import type { Patches } from "./patches.ts";
 
@@ -115,7 +117,7 @@ async function request(
 ): Promise<GenUIResponse> {
   try {
     const access = await readAccess(environmentId);
-    if (!access) return { error: "T3 Code is not connected to this environment." };
+    if (!access) return { error: m(msg("T3 Code is not connected to this environment.")) };
     const response = await fetch(withDeviceHubQuery(access.httpBase, access), {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -132,8 +134,8 @@ async function request(
       return {
         error:
           response.status === 403
-            ? "This connection is not allowed to do that."
-            : "The request failed.",
+            ? m(msg("This connection is not allowed to do that."))
+            : m(msg("The request failed.")),
       };
     if (answer.pins) {
       boards.set(environmentId, answer.pins);
@@ -141,7 +143,7 @@ async function request(
     }
     return answer;
   } catch {
-    return { error: "T3 Code could not reach this environment." };
+    return { error: m(msg("T3 Code could not reach this environment.")) };
   }
 }
 
@@ -151,7 +153,7 @@ async function threadRequest(
   make: (threadId: string) => GenUIRequest,
 ): Promise<string | undefined> {
   const ref = parseScopedThreadKey(threadKey);
-  if (!ref) return "This thread has not started yet.";
+  if (!ref) return m(msg("This thread has not started yet."));
   const answer = await request(ref.environmentId, make(ref.threadId));
   if (answer.thread) patchThread(threadKey, { saved: answer.thread });
   return answer.error;

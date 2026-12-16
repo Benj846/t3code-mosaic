@@ -2,6 +2,7 @@
 // the thread is gone.
 import type { EnvironmentId } from "@t3tools/contracts";
 import type { Pin } from "@t3tools/genui/state";
+import { T, useGT } from "gt-react";
 import { LayoutDashboardIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -31,6 +32,7 @@ function PinCard({
   readonly environmentId: EnvironmentId;
   readonly onError: (error: string | undefined) => void;
 }) {
+  const gt = useGT();
   const [busy, setBusy] = useState(false);
   const node = {
     type: "element" as const,
@@ -58,11 +60,11 @@ function PinCard({
           className="g-btn g-btn-ghost"
           disabled={busy}
           onClick={() => {
-            if (confirm(`Remove “${pin.title}” from the board?`))
+            if (confirm(gt`Remove “${{ title: pin.title }}” from the board?`))
               void run(genui.unpin(environmentId, pin.id));
           }}
         >
-          Remove
+          <T context="verb, takes a component off the board">Remove</T>
         </button>
       </header>
       <div className="g-flow">{renderNodes([node])}</div>
@@ -103,8 +105,10 @@ function BoardContent({ environmentId }: { readonly environmentId: EnvironmentId
         )}
         {pins.length === 0 ? (
           <p className="g-live-time">
-            Nothing is pinned yet. When a reply has a table or chart with a Refresh button, Pin
-            keeps it here.
+            <T>
+              Nothing is pinned yet. When a reply has a table or chart with a Refresh button, Pin
+              keeps it here.
+            </T>
           </p>
         ) : (
           <div className="g-board-pins">
@@ -130,10 +134,14 @@ export function GenUIBoard() {
     >
       <DialogPopup className="max-w-4xl">
         <DialogHeader>
-          <DialogTitle>Board</DialogTitle>
+          <DialogTitle>
+            <T context="noun, the page of pinned tables and charts">Board</T>
+          </DialogTitle>
           <DialogDescription>
-            Tables and charts you pinned from a thread. Refresh runs the command the agent ran, in
-            its project folder.
+            <T>
+              Tables and charts you pinned from a thread. Refresh runs the command the agent ran, in
+              its project folder.
+            </T>
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>
@@ -146,8 +154,13 @@ export function GenUIBoard() {
 
 /** What the sidebar's entry needs; it draws the button itself, like its other entries. */
 export function useGenUIBoardEntry() {
+  const gt = useGT();
   const environmentId = usePrimaryEnvironmentId();
   return environmentId === null
     ? null
-    : { icon: <LayoutDashboardIcon />, label: "Board", open: () => openGenUIBoard(environmentId) };
+    : {
+        icon: <LayoutDashboardIcon />,
+        label: gt({ context: "noun, the page of pinned tables and charts" })`Board`,
+        open: () => openGenUIBoard(environmentId),
+      };
 }

@@ -14,7 +14,7 @@ PNPM_VERSION="$(node -p "require('./package.json').packageManager.split('@')[1]"
 pnpm() { npx -y "pnpm@${PNPM_VERSION}" "$@"; }
 
 # Files this customization touches in upstream code. Anything else lives in new files.
-OWN_PATHS='^(apps/web/src/genui/|packages/genui/|mosaic/|apps/web/src/components/ChatView.tsx|apps/web/src/components/chat/TimelineAssistantRows.tsx|apps/web/src/components/chat/useComposerSend.ts|apps/web/src/components/sidebar/SidebarChrome.tsx|apps/web/src/routes/__root.tsx|apps/server/src/genui/|apps/server/src/server.ts|vite.config.ts|apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2)'
+OWN_PATHS='^(apps/web/src/genui/|packages/genui/|mosaic/|apps/web/src/components/ChatView.tsx|apps/web/src/components/chat/TimelineAssistantRows.tsx|apps/web/src/components/chat/useComposerSend.ts|apps/web/src/components/sidebar/SidebarChrome.tsx|apps/web/src/routes/__root.tsx|apps/server/src/genui/|apps/server/src/server.ts|vite.config.ts|apps/web/src/i18n/translations/|apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2)'
 
 check_patches() {
   local ok=0

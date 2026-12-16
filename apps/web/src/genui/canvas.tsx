@@ -5,7 +5,8 @@
  * untrusted frame cannot make.
  */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { T, part, plural, useGT } from "gt-react";
+import { useEffect, useRef, useState } from "react";
 import { useGenUI } from "./context.tsx";
 
 const THEME_VARS = [
@@ -26,7 +27,7 @@ const THEME_VARS = [
 
 const FONT_VARS = new Set(["--font", "--mono"]);
 
-function buildDocument(body: string): string {
+function buildDocument(body: string, theme: "light" | "dark"): string {
   // Colour tokens are light/dark pairs; the frame gets the colour in use now, as
   // a plain value its own scripts can read (for drawing on a <canvas>, say).
   // They are defined on .genui, so that is where they have to be read.
@@ -42,15 +43,11 @@ function buildDocument(body: string): string {
     return `${v}:${getComputedStyle(probe).color};`;
   }).join("");
   host.remove();
-  const scheme =
-    getComputedStyle(document.body)
-      .backgroundColor.match(/\d+/g)
-      ?.slice(0, 3)
-      .reduce((sum, n) => sum + Number(n), 0) ?? 0;
+  // oxlint-disable-next-line t3code/no-untranslated-copy -- the frame's own document, not copy
   return `<!doctype html><html><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:;">
 <style>
-:root{${vars}color-scheme:${scheme > 382 ? "light" : "dark"};}
+:root{${vars}color-scheme:${theme};}
 *{box-sizing:border-box}
 html,body{margin:0;background:transparent;color:var(--text);font:14px/1.5 var(--font);}
 body{padding:14px;}
@@ -78,6 +75,7 @@ export function CanvasView({
   height?: number;
   streaming: boolean;
 }) {
+  const gt = useGT();
   const frame = useRef<HTMLIFrameElement>(null);
   const { send, disabled } = useGenUI();
   const [measured, setMeasured] = useState<number | null>(null);
@@ -86,8 +84,7 @@ export function CanvasView({
   // Re-rendering a frame on every token would reload it constantly, so the
   // document is built once the closing tag has arrived.
   const theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
-  // oxlint-disable-next-line react/memo-dependencies, t3code/no-manual-memo -- kept as written: it runs per streamed token and was checked in the app; the key stands for the list it is built from; the theme comes from the document
-  const srcDoc = useMemo(() => (streaming ? null : buildDocument(html)), [html, streaming, theme]);
+  const srcDoc = streaming ? null : buildDocument(html, theme);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pairs with something outside React: a listener, a timer or the start of a turn
   useEffect(() => {
@@ -116,6 +113,7 @@ export function CanvasView({
   }, [disabled]);
 
   const h = measured ?? height ?? 320;
+  const size = html.length.toLocaleString();
   return (
     <div className="g-panel g-canvas">
       {title && !bare && (
@@ -127,9 +125,11 @@ export function CanvasView({
         <div
           className="g-canvas-send"
           role="group"
-          aria-label="This canvas wants to send a message"
+          aria-label={gt`This canvas wants to send a message`}
         >
-          <span className="g-canvas-send-label">This canvas wants to send:</span>
+          <span className="g-canvas-send-label">
+            <T>This canvas wants to send:</T>
+          </span>
           <q className="g-canvas-send-text">{proposed}</q>
           <button
             type="button"
@@ -139,21 +139,27 @@ export function CanvasView({
               setProposed(null);
             }}
           >
-            Send
+            <T context="verb, sends the message to the agent">Send</T>
           </button>
           <button type="button" className="g-btn g-btn-ghost" onClick={() => setProposed(null)}>
-            Dismiss
+            <T>Dismiss</T>
           </button>
         </div>
       )}
       {srcDoc == null ? (
         <div className="g-skeleton g-canvas-wait" style={{ height: height ?? 160 }}>
-          Drawing… {html.length.toLocaleString()} characters
+          {gt`${plural(
+            { count: html.length },
+            {
+              one: part`Drawing… ${{ size }} character`,
+              other: part`Drawing… ${{ size }} characters`,
+            },
+          )}`}
         </div>
       ) : (
         <iframe
           ref={frame}
-          title={title || "Canvas"}
+          title={title || gt`Canvas`}
           sandbox="allow-scripts"
           srcDoc={srcDoc}
           style={{ height: h }}

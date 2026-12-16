@@ -22,7 +22,7 @@ New files (no merge conflicts possible):
 | `packages/genui/`        | Component catalog, express-mode signatures, and the prompt builder (shared by server and web)                                                                   |
 | `apps/web/src/genui/`    | Streaming parser, renderers for every catalog component, scoped CSS, `GenUIMarkdown`, the send bridge, saved state (`threadState.ts`), the Board, export, tests |
 | `apps/server/src/genui/` | `GenUIStore.ts` (JSON files under `<state dir>/genui`, running a `source`, the note for the agent) and `http.ts` (`POST /api/genui`)                            |
-| `mosaic/`                | This file and `update.sh`                                                                                                                                       |
+| `mosaic/`                | This file, `update.sh`, and the widgets' translations (`translations.json`, `apply-translations.mjs`)                                                           |
 
 Edits to upstream files (the only places a core update can conflict). Each is a few lines:
 
@@ -33,7 +33,8 @@ Edits to upstream files (the only places a core update can conflict). Each is a 
 | `apps/web/src/components/sidebar/SidebarChrome.tsx`                   | The Board item (`useGenUIBoardEntry`)                                                                                                                                               |
 | `apps/web/src/routes/__root.tsx`                                      | `<GenUIBoard />`, the Board's dialog                                                                                                                                                |
 | `apps/server/src/server.ts`                                           | `GenUIHttp.layer` in the route list                                                                                                                                                 |
-| `vite.config.ts`                                                      | `apps/web/src/genui/**` is left out of two lint rules, `t3code/no-untranslated-copy` and `shadcn/no-unknown-classes` (two `excludeFiles` lines)                                     |
+| `vite.config.ts`                                                      | `apps/web/src/genui/**` is left out of `shadcn/no-unknown-classes` (one `excludeFiles` line): the widgets use their own `g-*` classes                                               |
+| `apps/web/src/i18n/translations/*.json`                               | The widgets' strings in every language, appended at the end of each catalog; `mosaic/translations.json` keeps a copy and `mosaic/apply-translations.mjs` puts them back             |
 | `apps/web/src/components/chat/useComposerSend.ts`                     | `keepDraft` option so a widget's button does not clear or overwrite the user's draft                                                                                                |
 | `apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts`        | Adds `buildGenUIPrompt("express")` to Claude's appended system prompt, and wraps both `appContext` values in `withGenUIContext` (what the reader set, the project's own components) |
 | `apps/web/package.json`, `apps/server/package.json`, `pnpm-lock.yaml` | `@t3tools/genui` workspace dependency (web also `highlight.js`)                                                                                                                     |
@@ -71,7 +72,8 @@ Almost always one of the small edits above. Re-apply the intent, not the text:
   after `onSend` exists; `turnItems` is `serverVisibleTurnItems`.
 - `SidebarChrome.tsx`, `__root.tsx`, `server.ts`: one import and one element each; put them back next to
   their neighbours.
-- `vite.config.ts`: keep the two `excludeFiles` entries for `apps/web/src/genui/**`, or the commit hook fails on the widgets' English labels and their own `g-*` classes.
+- `vite.config.ts`: keep the `excludeFiles` entry for `apps/web/src/genui/**` on `shadcn/no-unknown-classes`, or the commit hook fails on the widgets' own `g-*` classes.
+- `apps/web/src/i18n/translations/*.json`: take upstream's files, then run `vp run i18n:generate` in `apps/web`, `node mosaic/apply-translations.mjs` and `vp fmt apps/web/src/i18n`. `vp run i18n:check` must pass.
 - `useComposerSend.ts`: `detachedOverride.keepDraft === true` must skip the three draft-clearing or
   restoring places (`sendsDraft`, the clear after dispatch, the restore on failure).
 - `ClaudeAdapterV2.ts`: keep `buildGenUIPrompt("express")` in the `append` array, and
@@ -87,7 +89,7 @@ If `check` reports type errors in `apps/web/src/genui/`, upstream changed someth
 
 - `apps/web/src/genui/*` carries `// @ts-nocheck` (ported from a project without
   `noUncheckedIndexedAccess`). The files that touch T3 internals are fully typed.
-- `vp lint` reports style rules here that upstream enforces (untranslated copy, unknown classes). Type checks are clean.
+- The widgets keep their own CSS (`genui.css`) instead of Tailwind classes, so `shadcn/no-unknown-classes` skips them. Hover text on chart marks is the native `title`, not T3's `Tooltip`.
 - Only Claude is told what the reader set, like the prompt.
 - Refresh, pin and approve need a connection allowed to run commands; a read-only guest sees the values only.
 - The Board and saved state belong to one environment; they do not move with a thread handed to another machine.

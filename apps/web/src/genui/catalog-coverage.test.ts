@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { CATALOG } from "@t3tools/genui/catalog";
 import { REGISTRY } from "./registry";
-import { SAMPLES } from "./samples";
+import { SAMPLES } from "./samplesTestFixtures";
 
 // Children that only exist inside a parent (Tab, Step, Option, ...) render via Orphan.
 const childOnly = new Set(CATALOG.filter((c) => c.childOf).map((c) => c.name));

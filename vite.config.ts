@@ -857,8 +857,6 @@ export default defineConfig({
           "**/{test-fixtures,*TestFixtures}.ts",
           "apps/mobile/src/features/development/**",
           "packages/client-runtime/src/rpc/**",
-          // Mosaic's widgets are English-only: their labels sit with the component catalog the agent writes.
-          "apps/web/src/genui/**",
         ],
         rules: { "t3code/no-untranslated-copy": "error" },
       },
