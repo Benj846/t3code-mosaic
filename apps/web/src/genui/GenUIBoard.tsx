@@ -18,6 +18,7 @@ import { usePrimaryEnvironmentId } from "../state/environments";
 import { closeGenUIBoard, openGenUIBoard, useOpenGenUIBoard } from "./boardStore";
 import { GenUIContext, type GenUIContextValue } from "./context";
 import { LiveBar } from "./live";
+import { pinNode } from "./pinNode";
 import { renderNodes } from "./render";
 import { genui, useGenUIPins } from "./threadState";
 
@@ -34,15 +35,7 @@ function PinCard({
 }) {
   const gt = useGT();
   const [busy, setBusy] = useState(false);
-  const node = {
-    type: "element" as const,
-    name: pin.name,
-    props: pin.props,
-    children: [],
-    streaming: false,
-    pending: false,
-    ...(pin.raw === undefined ? {} : { raw: pin.raw }),
-  };
+  const node = pinNode(pin);
   const run = async (request: Promise<{ error?: string }>) => {
     setBusy(true);
     onError((await request).error);
